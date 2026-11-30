@@ -7,7 +7,7 @@ Sitio personal de CV para GitHub Pages. Bilingüe (ES/EN), modo oscuro, y PDF de
 ```
 cv.json        ← FUENTE ÚNICA: todos los datos del CV (editar aquí)
 template.html  ← plantilla (diseño, CSS, JS)
-build.py       ← genera index.html y los PDF a partir de cv.json
+build.py       ← genera index.html y los PDF (CV de 2 páginas con maqueta propia) a partir de cv.json
 index.html     ← generado (no editar a mano)
 cv-es.pdf      ← generado
 cv-en.pdf      ← generado

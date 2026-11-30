@@ -232,6 +232,85 @@
       }
     ]
   },
+  "employers": [
+    {
+      "key": "For Promotional, S.A. de C.V.",
+      "period": {
+        "es": "septiembre 2025 – actual",
+        "en": "Sep 2025 – present"
+      },
+      "role": {
+        "es": "Desarrollador Full Stack Senior",
+        "en": "Senior Full Stack Developer"
+      }
+    },
+    {
+      "key": "Maquinauno",
+      "period": {
+        "es": "diciembre 2025 – actual",
+        "en": "Dec 2025 – present"
+      },
+      "role": {
+        "es": "Diseño y desarrollo",
+        "en": "Design & development"
+      }
+    },
+    {
+      "key": "Otros proyectos",
+      "period": {
+        "es": "2022 – actual",
+        "en": "2022 – present"
+      },
+      "role": {
+        "es": "Proyectos personales y otros",
+        "en": "Personal and other projects"
+      }
+    },
+    {
+      "key": "Grupo Uribe",
+      "period": {
+        "es": "2016 – junio 2025",
+        "en": "2016 – Jun 2025"
+      },
+      "role": {
+        "es": "Desarrollador Sr. · Analista / Programador (freelance, 2016–2019)",
+        "en": "Sr. Developer · Analyst / Programmer (freelance, 2016–2019)"
+      }
+    },
+    {
+      "key": "Impulsora Sahuayo",
+      "period": {
+        "es": "octubre 2021 – marzo 2023",
+        "en": "Oct 2021 – Mar 2023"
+      },
+      "role": {
+        "es": "Desarrollador Java",
+        "en": "Java Developer"
+      }
+    },
+    {
+      "key": "COSI",
+      "period": {
+        "es": "mayo 2018 – marzo 2020",
+        "en": "May 2018 – Mar 2020"
+      },
+      "role": {
+        "es": "Desarrollador full stack",
+        "en": "Full Stack Developer"
+      }
+    },
+    {
+      "key": "Pamber Energy",
+      "period": {
+        "es": "enero 2013 – diciembre 2016",
+        "en": "Jan 2013 – Dec 2016"
+      },
+      "role": {
+        "es": "Analista / Programador",
+        "en": "Analyst / Programmer"
+      }
+    }
+  ],
   "projects": [
     {
       "company": "For Promotional, S.A. de C.V.",
