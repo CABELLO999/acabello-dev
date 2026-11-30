@@ -383,39 +383,52 @@ footer{
 }
 
 /* ——— Print (PDF generation) ——— */
+@page{margin:9mm 11mm}
 @media print{
-  :root{--bg:#fff;--surface:#fff;--card:#fff;--ink:#3f3a31;--ink-strong:#2a251f;--muted:#5d5445;--hairline:#ddd;--accent-text:#b33000}
-  html[data-theme="dark"]{--bg:#fff;--surface:#fff;--card:#fff;--ink:#3f3a31;--ink-strong:#2a251f;--muted:#5d5445;--hairline:#ddd;--accent-text:#b33000}
-  body{background:#fff;font-size:10pt}
-  header,#mobile-menu,.filters,.more-btn,.code-link,.controls,.shot{display:none !important}
+  :root{--bg:#fff;--surface:#fff;--card:#fff;--ink:#3f3a31;--ink-strong:#2a251f;--muted:#5d5445;--hairline:#ddd;--accent-text:#b33000;--chip-bg:#f1ebe1}
+  html[data-theme="dark"]{--bg:#fff;--surface:#fff;--card:#fff;--ink:#3f3a31;--ink-strong:#2a251f;--muted:#5d5445;--hairline:#ddd;--accent-text:#b33000;--chip-bg:#f1ebe1;--bar-past:#b3a794}
+  body{background:#fff;font-size:9pt;line-height:1.45}
+  .topbar{padding:.2rem 0}
+  header,#mobile-menu,.filters,.more-btn,.code-link,.controls,.shot,.skip-link{display:none !important}
   main{max-width:100%;padding:0}
-  section{padding:.8rem 0 .4rem}
-  .section-head{margin-bottom:1rem}
-  .section-head h2{font-size:16pt}
-  .hero{padding:.6rem 0;border-bottom:2px solid #2a251f}
-  .hero h1{font-size:22pt;margin:.1rem 0 .6rem}
-  .hero .lead{font-size:10.5pt;margin-bottom:.8rem}
-  .hero-meta{gap:.6rem 1.6rem;font-size:8.5pt}
-  .details{display:block !important;font-size:9pt;margin:.4rem 0 .4rem}
-  .entry{break-inside:avoid;padding:.55rem 0;grid-template-columns:8.5rem 1fr;gap:1rem}
-  .entry h3{font-size:12pt}
-  .entry .desc{font-size:9.5pt;margin-bottom:.4rem}
-  .tag{font-size:.62rem;padding:.1rem .4rem}
+  section{padding:.6rem 0 .2rem}
+  .section-head{margin-bottom:.6rem}
+  .section-head h2{font-size:14pt;margin-bottom:.3rem}
+  .section-head p{font-size:8.5pt}
+  .hero{padding:.4rem 0 .6rem;border-bottom:2px solid #2a251f}
+  .hero h1{font-size:20pt;margin:.1rem 0 .4rem}
+  .hero .lead{font-size:9.5pt;margin-bottom:.5rem;max-width:none}
+  .hero-meta{gap:.4rem 1.4rem;font-size:8pt}
+  .details{display:block !important;font-size:8.5pt;margin:.25rem 0;padding:.35rem .6rem;line-height:1.4}
+  .entry{break-inside:avoid;padding:.4rem 0;grid-template-columns:6.5rem 1fr;gap:.8rem}
+  .entry .when{font-size:7.5pt;line-height:1.5}
+  .entry h3{font-size:10.5pt}
+  .entry .company{font-size:7.5pt;margin-bottom:.3rem}
+  .entry .desc{font-size:9pt;margin-bottom:.3rem;max-width:none}
+  .entry .details{max-width:none}
+  .tags{gap:.25rem}
+  .tag{font-size:.58rem;padding:.05rem .35rem}
   .kicker{margin-bottom:.4rem}
   .skills,.lab,.panel{box-shadow:none;border:1px solid var(--hairline)}
-  .skills{padding:.6rem 1rem}
-  .skills-legend{margin-bottom:.5rem}
-  .skill-group{margin-top:.4rem;break-inside:avoid}
-  .skill-group + .skill-group .skill-axis .ticks{visibility:hidden}
-  .skill-row{padding:.05rem 0;font-size:8.5pt}
-  .skill-name,.skill-when{font-size:8.5pt}
-  .skill-axis h3{font-size:10pt}
+  .skills{padding:.5rem .8rem;display:grid;grid-template-columns:1fr 1fr;gap:.3rem 1.4rem}
+  .skills-legend{grid-column:1 / -1;margin:0 0 .2rem;font-size:7.5pt}
+  .skill-group{margin-top:0;break-inside:avoid}
+  .skill-axis,.skill-row{grid-template-columns:5.2rem 1fr 6.6rem;gap:.5rem}
+  .skill-axis .ticks span,.skill-when{font-size:7pt}
+  .skill-row{padding:.03rem 0}
+  .skill-name{font-size:8pt}
+  .skill-axis h3{font-size:9pt}
+  .skill-track{height:.55rem}
   .skills,.lab{max-width:100%}
-  .grid-2{max-width:100%;gap:1rem}
-  .lab-row{padding:.5rem 1rem;font-size:8.5pt}
-  .panel{padding:1rem}
-  .courses li{padding:.25rem 0;font-size:9pt}
-  footer{margin-top:1rem;padding:.8rem}
+  .grid-2{max-width:100%;gap:.8rem}
+  .lab-row{padding:.25rem .8rem;font-size:8pt;grid-template-columns:7rem 1fr}
+  .panel{padding:.6rem .8rem;break-inside:avoid}
+  .edu-item .d{font-size:9pt}.edu-item .s{font-size:8.5pt}
+  .panel h3{font-size:10.5pt;margin-bottom:.5rem}
+  .edu-item{margin-bottom:.5rem}
+  .courses li{padding:.12rem 0;font-size:8pt}
+  .contact-list li{padding:.25rem 0;font-size:8.5pt}
+  footer{margin-top:.6rem;padding:.4rem}
   a{color:inherit;text-decoration:none}
 }
 </style>
@@ -576,7 +589,7 @@ function render(){
   document.title = `CV — ${p.name} · ${L(CV.role)}`;
   $('brand').textContent = p.name;
   $('edition-label').textContent = u.edition;
-  $('topbar-date').textContent = new Date('2026-11-30').toLocaleDateString(lang === 'es' ? 'es-MX' : 'en-US', {year:'numeric', month:'long', day:'numeric'});
+  $('topbar-date').textContent = new Date('2026-11-29').toLocaleDateString(lang === 'es' ? 'es-MX' : 'en-US', {year:'numeric', month:'long', day:'numeric'});
   $('topbar-loc').textContent = L(p.location);
 
   // Nav
@@ -646,7 +659,7 @@ function render(){
     <li><span class="lbl">${u.phoneLabel}</span><a href="tel:${p.phone.replace(/\s/g,'')}">${p.phone}</a> <span aria-hidden="true">·</span> <a href="https://wa.me/${p.phone.replace(/\D/g,'')}" target="_blank" rel="noopener" aria-label="${u.whatsappLabel}">WhatsApp</a></li>
     <li><span class="lbl">${u.locationLabel}</span>${L(p.location)}</li>`;
 
-  $('footer-text').textContent = `© ${new Date('2026-11-30').getFullYear()} ${p.name} — ${u.footer}`;
+  $('footer-text').textContent = `© ${new Date('2026-11-29').getFullYear()} ${p.name} — ${u.footer}`;
   renderSkills();
 }
 
