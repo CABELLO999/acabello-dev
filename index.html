@@ -548,7 +548,7 @@ function render(){
   document.title = `CV — ${p.name} · ${L(CV.role)}`;
   $('brand').textContent = p.name;
   $('edition-label').textContent = u.edition;
-  $('topbar-date').textContent = new Date('2026-11-29').toLocaleDateString(lang === 'es' ? 'es-MX' : 'en-US', {year:'numeric', month:'long', day:'numeric'});
+  $('topbar-date').textContent = new Date('2026-11-30').toLocaleDateString(lang === 'es' ? 'es-MX' : 'en-US', {year:'numeric', month:'long', day:'numeric'});
   $('topbar-loc').textContent = L(p.location);
 
   // Nav
@@ -618,7 +618,7 @@ function render(){
     <li><span class="lbl">${u.phoneLabel}</span><a href="tel:${p.phone.replace(/\s/g,'')}">${p.phone}</a> <span aria-hidden="true">·</span> <a href="https://wa.me/${p.phone.replace(/\D/g,'')}" target="_blank" rel="noopener" aria-label="${u.whatsappLabel}">WhatsApp</a></li>
     <li><span class="lbl">${u.locationLabel}</span>${L(p.location)}</li>`;
 
-  $('footer-text').textContent = `© ${new Date('2026-11-29').getFullYear()} ${p.name} — ${u.footer}`;
+  $('footer-text').textContent = `© ${new Date('2026-11-30').getFullYear()} ${p.name} — ${u.footer}`;
   renderSkills();
 }
 
