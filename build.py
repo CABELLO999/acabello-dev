@@ -90,6 +90,17 @@ def first_sentence(text: str, cap: int = 200) -> str:
     return out
 
 
+def sentences_upto(text: str, cap: int = 330) -> str:
+    parts = re.split(r"(?<=[a-záéíóúñ0-9\)])\.\s+", text.strip())
+    out = ""
+    for part in parts:
+        cand = (out + " " + part.rstrip(".") + ".").strip()
+        if out and len(cand) > cap:
+            break
+        out = cand
+    return out
+
+
 def render_print(cv: dict, lang: str) -> str:
     from html import escape as e
 
@@ -130,7 +141,8 @@ def render_print(cv: dict, lang: str) -> str:
                 f"<li><b>{e(L(x['title']))}</b> "
                 f"<span class='w'>({e(L(x['period']))})</span>. "
                 f"{e(first_sentence(L(x['description'])))} "
-                f"<span class='t'>{e(techs)}</span></li>"
+                + (f"{e(sentences_upto(L(x['details']), 330))} " if x.get("featured") else "")
+                + f"<span class='t'>{e(techs)}</span></li>"
             )
         name = L(em["key"]) if isinstance(em["key"], dict) else em["key"]
         if em["key"] == "Otros proyectos":

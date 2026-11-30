@@ -347,6 +347,7 @@
       ]
     },
     {
+      "featured": true,
       "company": "For Promotional, S.A. de C.V.",
       "title": {
         "es": "Agente de propuestas comerciales con IA (LangChain4j y Gemini)",
@@ -379,6 +380,7 @@
       ]
     },
     {
+      "featured": true,
       "company": "For Promotional, S.A. de C.V.",
       "title": {
         "es": "Plataforma de compras internas",
@@ -485,6 +487,7 @@
       ]
     },
     {
+      "featured": true,
       "company": "Maquinauno",
       "title": {
         "es": "LinkGas: monitoreo para distribuidores de gas LP",
@@ -577,6 +580,7 @@
       ]
     },
     {
+      "featured": true,
       "company": {
         "es": "Otros proyectos",
         "en": "Other projects"
@@ -704,6 +708,7 @@
       ]
     },
     {
+      "featured": true,
       "company": "Grupo Uribe",
       "title": {
         "es": "Logística - Grupo Uribe/Transdraco",
@@ -735,6 +740,7 @@
       ]
     },
     {
+      "featured": true,
       "company": "Grupo Uribe",
       "title": {
         "es": "Liquidaciones (Portal Central)",
@@ -764,6 +770,7 @@
       ]
     },
     {
+      "featured": true,
       "company": "Grupo Uribe",
       "title": {
         "es": "Data Warehouse - Grupo Uribe",
@@ -858,6 +865,7 @@
       ]
     },
     {
+      "featured": true,
       "company": "Impulsora Sahuayo",
       "title": {
         "es": "SACS (ERP) - Sahuayo",
@@ -887,6 +895,7 @@
       ]
     },
     {
+      "featured": true,
       "company": "Impulsora Sahuayo",
       "title": {
         "es": "Aplicación de Reparto (Android)",
@@ -916,6 +925,7 @@
       ]
     },
     {
+      "featured": true,
       "company": "COSI",
       "title": {
         "es": "ERPP – COSI (Fiscalía de Zacatecas)",
@@ -1005,6 +1015,7 @@
       ]
     },
     {
+      "featured": true,
       "company": "Pamber Energy",
       "title": {
         "es": "Dolibarr ERP/CRM",
