@@ -11,7 +11,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 <style>
 /* ——— Design tokens: Archivo (display/UI) + Source Serif 4 (reading) + JetBrains Mono (labels); single burnt-orange accent ——— */
 :root{
@@ -31,6 +30,7 @@
   --accent-btn:#c43301;
   --accent-tint:#ffc198;
   --chip-bg:#eee6da;
+  --bar-past:#b3a794;
   --shadow:0 1px 2px rgba(55,49,42,.06),0 8px 24px -12px rgba(55,49,42,.18);
 
   --text-caption:.8125rem;
@@ -53,6 +53,7 @@ html[data-theme="dark"]{
   --accent-btn:#d93a01;
   --accent-tint:#54301e;
   --chip-bg:#3a3126;
+  --bar-past:#6b5f4f;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.5);
 }
 *{box-sizing:border-box}
@@ -203,13 +204,56 @@ section{padding:4.5rem 0 2.5rem;scroll-margin-top:5rem}
 .hero-meta a:hover, .link:hover{background-size:100% 2px;color:var(--accent-text)}
 .hero-meta .lbl{color:var(--muted);font-size:var(--text-caption);display:block;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.15rem}
 
-/* ——— Skills chart ——— */
-.chart-wrap{
+/* ——— Skills timeline ——— */
+.skills{
   background:var(--card);border-radius:12px;box-shadow:var(--shadow);
-  padding:1.6rem;max-width:56rem;
+  padding:1.6rem 1.6rem 1.2rem;max-width:56rem;
 }
-.chart-container{position:relative;height:460px}
-@media (max-width:768px){.chart-container{height:430px}}
+.skills-legend{
+  display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:0 0 1.2rem;padding:0;list-style:none;
+  font-family:var(--font-mono);font-size:var(--text-caption);color:var(--ink);
+}
+.skills-legend li{display:inline-flex;align-items:center;gap:.5rem}
+.skills-legend i{display:inline-block;width:1.6rem;height:.6rem;border-radius:3px;background:var(--bar-past)}
+.skills-legend i.now{background:var(--accent-btn)}
+.skill-group{margin-top:1.3rem}
+.skill-group:first-of-type{margin-top:0}
+.skill-group h3{
+  font-family:var(--font-display);font-weight:700;font-size:1.05rem;
+  color:var(--ink-strong);margin:0;
+}
+.skill-axis,.skill-row{
+  display:grid;grid-template-columns:9.5rem 1fr 11.5rem;gap:1rem;align-items:center;
+}
+.skill-axis{margin-bottom:.2rem}
+.skill-axis .ticks{position:relative;height:1.1rem}
+.skill-axis .ticks span{
+  position:absolute;transform:translateX(-50%);
+  font-family:var(--font-mono);font-size:var(--text-caption);color:var(--muted);
+}
+.skill-axis .ticks span:first-child{transform:none}
+.skill-list{list-style:none;margin:0;padding:0}
+.skill-row{padding:.28rem 0;border-top:1px solid var(--hairline)}
+.skill-row:first-child{border-top:none}
+.skill-name{font-family:var(--font-display);font-weight:600;font-size:var(--text-ui);color:var(--ink-strong)}
+.skill-track{
+  position:relative;height:.75rem;
+  background:linear-gradient(to right,var(--hairline) 1px,transparent 1px) 0 0/calc(100% / var(--years)) 100%;
+  border-right:1px solid var(--hairline);
+}
+.skill-bar{
+  position:absolute;top:0;bottom:0;border-radius:3px;background:var(--bar-past);
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.skill-bar.now{background:var(--accent-btn)}
+.skill-when{font-family:var(--font-mono);font-size:var(--text-caption);color:var(--muted);text-align:right;white-space:nowrap}
+@media (max-width:700px){
+  .skill-axis{grid-template-columns:1fr}
+  .skill-axis .ticks{display:none}
+  .skill-axis > span{display:none}
+  .skill-row{grid-template-columns:1fr auto;gap:.15rem 1rem}
+  .skill-track{grid-column:1 / -1;order:3}
+}
 
 /* ——— Timeline ——— */
 .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
@@ -358,9 +402,15 @@ footer{
   .entry .desc{font-size:9.5pt;margin-bottom:.4rem}
   .tag{font-size:.62rem;padding:.1rem .4rem}
   .kicker{margin-bottom:.4rem}
-  .chart-wrap,.lab,.panel{box-shadow:none;border:1px solid var(--hairline)}
-  .chart-container{height:320px}
-  .chart-wrap,.lab{max-width:100%}
+  .skills,.lab,.panel{box-shadow:none;border:1px solid var(--hairline)}
+  .skills{padding:.6rem 1rem}
+  .skills-legend{margin-bottom:.5rem}
+  .skill-group{margin-top:.4rem;break-inside:avoid}
+  .skill-group + .skill-group .skill-axis .ticks{visibility:hidden}
+  .skill-row{padding:.05rem 0;font-size:8.5pt}
+  .skill-name,.skill-when{font-size:8.5pt}
+  .skill-axis h3{font-size:10pt}
+  .skills,.lab{max-width:100%}
   .grid-2{max-width:100%;gap:1rem}
   .lab-row{padding:.5rem 1rem;font-size:8.5pt}
   .panel{padding:1rem}
@@ -426,10 +476,7 @@ footer{
       <h2 id="skills-title"></h2>
       <p id="skills-intro"></p>
     </div>
-    <div class="chart-wrap">
-      <div class="chart-container"><canvas id="skillsChart" role="img"></canvas></div>
-      <ul class="sr-only" id="skills-list"></ul>
-    </div>
+    <div class="skills" id="skills"></div>
   </section>
 
   <section id="experiencia">
@@ -494,7 +541,6 @@ if (params.get('theme')) theme = params.get('theme');
 const $ = id => document.getElementById(id);
 const L = obj => (obj && typeof obj === 'object' && (obj.es || obj.en)) ? (obj[lang] || obj.es) : obj;
 const ui = () => CV.ui[lang];
-let chart = null;
 
 /* ——— Theme ——— */
 function applyTheme(){
@@ -502,7 +548,7 @@ function applyTheme(){
   $('icon-sun').style.display = theme === 'dark' ? 'none' : '';
   $('icon-moon').style.display = theme === 'dark' ? '' : 'none';
   localStorage.setItem('cv-theme', theme);
-  if (chart) buildChart();
+  renderSkills();
 }
 $('theme-btn').addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; applyTheme(); });
 $('theme-btn-m').addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; applyTheme(); });
@@ -566,8 +612,6 @@ function render(){
   $('skills-title').textContent = u.skillsTitle;
   $('skills-intro').textContent = u.skillsIntro;
   $('skip-link').textContent = lang === 'es' ? 'Saltar al contenido' : 'Skip to content';
-  $('skillsChart').setAttribute('aria-label', `${u.skillsTitle}: ${u.yearsAxis}`);
-  $('skills-list').innerHTML = CV.skills.labels.map((l, i) => `<li>${L(l)}: ${CV.skills.years[i]} ${u.years}</li>`).join('');
 
   // Experience
   $('exp-title').textContent = u.expTitle;
@@ -603,7 +647,7 @@ function render(){
     <li><span class="lbl">${u.locationLabel}</span>${L(p.location)}</li>`;
 
   $('footer-text').textContent = `© ${new Date('{{BUILD_DATE}}').getFullYear()} ${p.name} — ${u.footer}`;
-  buildChart();
+  renderSkills();
 }
 
 /* ——— Experience: filters + timeline ——— */
@@ -662,45 +706,36 @@ function renderTimeline(filter, u){
   });
 }
 
-/* ——— Skills chart ——— */
-function buildChart(){
-  const css = getComputedStyle(document.documentElement);
-  const ink = css.getPropertyValue('--ink').trim();
-  const hairline = css.getPropertyValue('--hairline').trim();
-  const accent = css.getPropertyValue('--accent').trim();
+/* ——— Skills timeline ——— */
+function renderSkills(){
   const u = ui();
-  if (chart) chart.destroy();
-  Chart.defaults.font.family = "'JetBrains Mono', monospace";
-  Chart.defaults.font.size = 12;
-  Chart.defaults.color = ink;
-  chart = new Chart($('skillsChart'), {
-    type: 'bar',
-    data: {
-      labels: CV.skills.labels.map(l => L(l)),
-      datasets: [{
-        label: u.yearsAxis,
-        data: CV.skills.years,
-        backgroundColor: accent + 'b3',
-        borderColor: accent,
-        borderWidth: 1,
-        borderRadius: 4,
-        barPercentage: .72
-      }]
-    },
-    options: {
-      indexAxis: 'y',
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: { display: false },
-        tooltip: { callbacks: { label: c => ` ${c.parsed.x} ${u.years}` } }
-      },
-      scales: {
-        x: { beginAtZero: true, grid: { color: hairline }, ticks: { callback: v => v === 1 ? (lang==='es' ? '1 año' : '1 year') : `${v} ${u.years}` } },
-        y: { grid: { display: false }, ticks: { font: { size: 13, weight: 500 } } }
-      }
-    }
-  });
+  const { start, end, groups } = CV.skills;
+  const span = end - start + 1;
+  const pct = n => (n / span * 100).toFixed(3) + '%';
+  const now = lang === 'es' ? 'hoy' : 'present';
+  const ticks = [];
+  for (let y = start; y <= end; y += 3) ticks.push(y);
+  const tickHtml = ticks.map(y => `<span style="left:${pct(y - start)}">${y}</span>`).join('');
+  const when = r => r.map(([a, b]) => b === end ? `${a}–${now}` : (a === b ? `${a}` : `${a}–${b}`)).join(', ');
+  const rows = it => {
+    const bars = it.ranges.map(([a, b]) =>
+      `<span class="skill-bar${b === end ? ' now' : ''}" style="left:${pct(a - start)};width:${pct(b - a + 1)}"></span>`).join('');
+    return `<li class="skill-row">
+      <span class="skill-name">${L(it.label)}</span>
+      <span class="skill-track" aria-hidden="true">${bars}</span>
+      <span class="skill-when">${when(it.ranges)}</span>
+    </li>`;
+  };
+  $('skills').style.setProperty('--years', span);
+  $('skills').innerHTML = `
+    <ul class="skills-legend">
+      <li><i class="now"></i>${u.skillsNow}</li>
+      <li><i></i>${u.skillsPast}</li>
+    </ul>` + groups.map(g => `
+    <div class="skill-group" role="group" aria-label="${L(g.name)}">
+      <div class="skill-axis"><h3>${L(g.name)}</h3><div class="ticks" aria-hidden="true">${tickHtml}</div><span></span></div>
+      <ul class="skill-list">${g.items.map(rows).join('')}</ul>
+    </div>`).join('');
 }
 
 /* ——— Active nav on scroll ——— */
@@ -717,7 +752,6 @@ window.addEventListener('scroll', () => {
 /* ——— Boot ——— */
 applyTheme();
 applyLang();
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (chart) chart.update(); });
 </script>
 </body>
 </html>

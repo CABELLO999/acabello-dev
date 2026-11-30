@@ -21,12 +21,216 @@
     "en": "Twelve years building logistics, ERP and microservices software, from legacy systems to mobile apps and APIs. I work end to end, from analysis and architecture to deployment and operations, with Java/Spring Boot, Flutter and Python."
   },
   "skills": {
-    "labels": [
-      "MySQL", "Java", "JavaScript", "PHP", "Spring Boot",
-      "PostgreSQL", {"es": "Microservicios", "en": "Microservices"}, "Flutter", "Angular", "Kotlin",
-      "Docker", "React", "TypeScript", "Python", "Kubernetes", {"es": "IA generativa (RAG)", "en": "Generative AI (RAG)"}
-    ],
-    "years": [10, 8, 7, 7, 7, 5, 5, 4, 3, 2, 2, 1, 1, 1, 1, 1]
+    "start": 2013,
+    "end": 2026,
+    "groups": [
+      {
+        "name": {
+          "es": "Backend",
+          "en": "Backend"
+        },
+        "items": [
+          {
+            "label": "Java",
+            "ranges": [
+              [
+                2018,
+                2026
+              ]
+            ]
+          },
+          {
+            "label": "Spring Boot",
+            "ranges": [
+              [
+                2018,
+                2026
+              ]
+            ]
+          },
+          {
+            "label": "Python",
+            "ranges": [
+              [
+                2025,
+                2026
+              ]
+            ]
+          },
+          {
+            "label": {
+              "es": "Microservicios",
+              "en": "Microservices"
+            },
+            "ranges": [
+              [
+                2020,
+                2025
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "name": {
+          "es": "Móvil",
+          "en": "Mobile"
+        },
+        "items": [
+          {
+            "label": "Flutter",
+            "ranges": [
+              [
+                2022,
+                2026
+              ]
+            ]
+          },
+          {
+            "label": "Kotlin",
+            "ranges": [
+              [
+                2022,
+                2023
+              ],
+              [
+                2026,
+                2026
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "name": {
+          "es": "Web",
+          "en": "Web"
+        },
+        "items": [
+          {
+            "label": "JavaScript",
+            "ranges": [
+              [
+                2013,
+                2026
+              ]
+            ]
+          },
+          {
+            "label": "PHP",
+            "ranges": [
+              [
+                2013,
+                2025
+              ]
+            ]
+          },
+          {
+            "label": "Angular",
+            "ranges": [
+              [
+                2018,
+                2022
+              ]
+            ]
+          },
+          {
+            "label": "React",
+            "ranges": [
+              [
+                2025,
+                2026
+              ]
+            ]
+          },
+          {
+            "label": "TypeScript",
+            "ranges": [
+              [
+                2025,
+                2026
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "name": {
+          "es": "Datos",
+          "en": "Data"
+        },
+        "items": [
+          {
+            "label": "MySQL",
+            "ranges": [
+              [
+                2013,
+                2025
+              ]
+            ]
+          },
+          {
+            "label": "PostgreSQL",
+            "ranges": [
+              [
+                2019,
+                2020
+              ],
+              [
+                2025,
+                2026
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "name": {
+          "es": "Infraestructura",
+          "en": "Infrastructure"
+        },
+        "items": [
+          {
+            "label": "Docker",
+            "ranges": [
+              [
+                2021,
+                2026
+              ]
+            ]
+          },
+          {
+            "label": "Kubernetes",
+            "ranges": [
+              [
+                2026,
+                2026
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "name": {
+          "es": "IA",
+          "en": "AI"
+        },
+        "items": [
+          {
+            "label": {
+              "es": "IA generativa (RAG)",
+              "en": "Generative AI (RAG)"
+            },
+            "ranges": [
+              [
+                2026,
+                2026
+              ]
+            ]
+          }
+        ]
+      }
+    ]
   },
   "projects": [
     {
@@ -795,7 +999,8 @@
     "es": {
       "navAbout": "Sobre mí", "navExperience": "Experiencia", "navHomelab": "Homelab", "navEducation": "Educación", "navContact": "Contacto",
       "skillsTitle": "Habilidades Técnicas",
-      "skillsIntro": "Años de experiencia con tecnologías clave. El dominio de estas herramientas me permite construir soluciones robustas y eficientes.",
+      "skillsNow": "En uso hoy", "skillsPast": "Uso anterior",
+      "skillsIntro": "Doce años de Java, bases de datos y apps móviles; desde 2025 sumo React, Python e IA generativa. Cada barra marca los años en que usé la tecnología.",
       "expTitle": "Experiencia Profesional",
       "expIntro": "Una selección de mis proyectos más relevantes. Casi todo el código es privado, así que aquí describo el trabajo en lugar de enlazarlo. Usa los filtros para navegar por empresa.",
       "filterAll": "Todas",
@@ -814,7 +1019,8 @@
     "en": {
       "navAbout": "About", "navExperience": "Experience", "navHomelab": "Homelab", "navEducation": "Education", "navContact": "Contact",
       "skillsTitle": "Technical Skills",
-      "skillsIntro": "Years of experience with key technologies. My command of these tools allows me to build robust, efficient solutions.",
+      "skillsNow": "In use today", "skillsPast": "Earlier use",
+      "skillsIntro": "Twelve years of Java, databases and mobile apps; since 2025 I have added React, Python and generative AI. Each bar marks the years I used the technology.",
       "expTitle": "Professional Experience",
       "expIntro": "A selection of my most relevant projects. Most of the code is private, so I describe the work here instead of linking to it. Use the filters to browse by company.",
       "filterAll": "All",
