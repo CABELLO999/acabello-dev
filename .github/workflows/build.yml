@@ -1,0 +1,35 @@
+name: Build CV site + PDFs
+
+# Regenera index.html y los PDF (ES/EN) cada vez que cambian los datos o la plantilla.
+# El sitio se sirve con GitHub Pages "from branch" (main / root): index.html vive en la raíz.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - cv.json
+      - template.html
+      - build.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build site and PDFs
+        run: python3 build.py --pdf
+
+      - name: Commit generated files
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore: rebuild index.html + PDFs [skip ci]"
+          file_pattern: "index.html cv-es.pdf cv-en.pdf"

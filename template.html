@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<style>
+/* ——— Design tokens: Archivo (display/UI) + Source Serif 4 (reading) + JetBrains Mono (labels); single burnt-orange accent ——— */
+:root{
+  --font-display:'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body:'Source Serif 4', Georgia, serif;
+  --font-mono:'JetBrains Mono', ui-monospace, monospace;
+
+  --bg:#ece4d9;
+  --surface:#f4f0ea;
+  --card:#fffbf5;
+  --ink:#4f483e;
+  --ink-strong:#37312a;
+  --muted:#5f5546;
+  --hairline:#d8cebe;
+  --accent:#f54001;
+  --accent-text:#b33000;
+  --accent-btn:#c43301;
+  --accent-tint:#ffc198;
+  --chip-bg:#eee6da;
+  --shadow:0 1px 2px rgba(55,49,42,.06),0 8px 24px -12px rgba(55,49,42,.18);
+
+  --text-caption:.8125rem;
+  --text-ui:.9375rem;
+  --text-body:1.0625rem;
+  --text-lead:1.25rem;
+  --text-h2:clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
+  --text-display:clamp(2.4rem, 1.5rem + 4vw, 4rem);
+}
+html[data-theme="dark"]{
+  --bg:#211c17;
+  --surface:#292219;
+  --card:#2f2820;
+  --ink:#ece3d5;
+  --ink-strong:#f5eee2;
+  --muted:#a89a86;
+  --hairline:#453b2e;
+  --accent:#ff6a35;
+  --accent-text:#ff8a5c;
+  --accent-btn:#d93a01;
+  --accent-tint:#54301e;
+  --chip-bg:#3a3126;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}
+.skip-link{position:absolute;left:1rem;top:-4rem;z-index:100;background:var(--accent-btn);color:#fff;padding:.7rem 1rem;border-radius:6px;font-family:var(--font-mono);font-size:var(--text-ui);text-decoration:none}
+.skip-link:focus{top:1rem}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+body{
+  margin:0;
+  font-family:var(--font-body);
+  font-size:var(--text-body);
+  line-height:1.65;
+  background:var(--bg);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  transition:background-color .25s ease,color .25s ease;
+}
+::selection{background:var(--accent-tint);color:var(--ink-strong)}
+
+/* ——— Editorial top bar (periodical style) ——— */
+.topbar{
+  font-family:var(--font-mono);
+  font-size:var(--text-caption);
+  color:var(--muted);
+  display:flex;justify-content:space-between;gap:1rem;
+  padding:.6rem 1.5rem;
+  border-bottom:1px solid var(--hairline);
+  letter-spacing:.02em;
+  flex-wrap:wrap;
+}
+.topbar b{color:var(--ink-strong);font-weight:600}
+
+/* ——— Header / nav ——— */
+header{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb, var(--bg) 96%, transparent);
+  border-bottom:1px solid var(--hairline);
+}
+.nav{
+  max-width:72rem;margin:0 auto;padding:.9rem 1.5rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.brand{
+  font-family:var(--font-display);
+  font-weight:800;font-size:1.3rem;letter-spacing:-.01em;
+  color:var(--ink-strong);text-decoration:none;
+  white-space:nowrap;
+}
+.nav-links{display:flex;gap:1.4rem;align-items:center}
+.nav-links a{
+  font-family:var(--font-mono);font-size:var(--text-caption);font-weight:500;
+  letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
+  color:var(--ink);text-decoration:none;
+  padding:.35rem 0;border-bottom:2px solid transparent;
+  transition:color .2s,border-color .2s;
+}
+.nav-links a:hover{color:var(--accent-text)}
+.nav-links a.active{color:var(--accent-text);border-bottom-color:var(--accent)}
+.controls{display:flex;gap:.6rem;align-items:center}
+.ctrl-btn{
+  font-family:var(--font-mono);font-size:var(--text-caption);font-weight:600;
+  letter-spacing:.05em;
+  background:var(--card);color:var(--ink);
+  border:1px solid var(--hairline);border-radius:999px;
+  padding:.42rem .9rem;cursor:pointer;min-height:44px;
+  display:inline-flex;align-items:center;gap:.4rem;
+  transition:background .2s,color .2s,border-color .2s;
+  text-decoration:none;
+}
+.ctrl-btn:hover{border-color:var(--accent);color:var(--accent-text)}
+.ctrl-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ctrl-btn .on{color:var(--accent-text)}
+.ctrl-btn.accent{
+  background:var(--accent-btn);border-color:var(--accent-btn);color:#fff;
+}
+.ctrl-btn.accent:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+#menu-btn{display:none}
+#mobile-menu{display:none;border-top:1px solid var(--hairline)}
+#mobile-menu-links a{
+  display:block;padding:.9rem 1.5rem;
+  font-family:var(--font-mono);font-size:var(--text-ui);
+  color:var(--ink);text-decoration:none;
+}
+#mobile-menu-links a:hover{background:var(--surface)}
+.mobile-controls{
+  display:flex;gap:.6rem;padding:.9rem 1.5rem 1.2rem;
+  border-top:1px solid var(--hairline);
+}
+@media (max-width:860px){
+  .nav-links{display:none}
+  .controls .ctrl-btn:not(#menu-btn){display:none}
+  #menu-btn{display:inline-flex}
+  #mobile-menu.open{display:block}
+}
+
+/* ——— Layout ——— */
+main{max-width:72rem;margin:0 auto;padding:0 1.5rem}
+section{padding:4.5rem 0 2.5rem;scroll-margin-top:5rem}
+.section-head{margin-bottom:2.2rem;max-width:46rem}
+.section-head h2{
+  font-family:var(--font-display);font-weight:700;
+  font-size:var(--text-h2);line-height:1.12;letter-spacing:-.02em;
+  color:var(--ink-strong);margin:0 0 .7rem;
+  text-wrap:balance;
+}
+.section-head p{margin:0;color:var(--muted);max-width:65ch;text-wrap:pretty}
+.kicker{
+  font-family:var(--font-mono);font-size:var(--text-caption);font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text);
+  display:block;margin-bottom:.9rem;
+}
+
+/* ——— Hero ——— */
+.hero{padding:5.5rem 0 3rem;border-bottom:1px solid var(--hairline)}
+.hero h1{
+  font-family:var(--font-display);font-weight:800;
+  font-size:var(--text-display);line-height:1.04;letter-spacing:-.025em;
+  color:var(--ink-strong);margin:.2rem 0 1.4rem;max-width:20ch;
+  text-wrap:balance;
+}
+.hero h1 code{
+  font-family:var(--font-mono);
+  font-size:.62em;font-weight:500;letter-spacing:-.02em;
+  background:var(--chip-bg);color:var(--accent-text);
+  padding:.12em .4em;border-radius:.35em;
+  vertical-align:middle;white-space:nowrap;
+}
+.hero .lead{
+  font-size:var(--text-lead);line-height:1.6;color:var(--ink);
+  max-width:62ch;margin:0 0 2rem;text-wrap:pretty;
+}
+.hero-meta{
+  display:flex;flex-wrap:wrap;gap:1.4rem 2.2rem;
+  font-family:var(--font-mono);font-size:var(--text-ui);
+}
+.hero-meta a, .link{
+  color:var(--ink-strong);text-decoration:none;font-weight:500;
+  background-image:linear-gradient(var(--accent),var(--accent));
+  background-size:0% 2px;background-repeat:no-repeat;background-position:left 100%;
+  transition:background-size .25s ease,color .2s;
+  padding-bottom:2px;
+}
+.hero-meta a:hover, .link:hover{background-size:100% 2px;color:var(--accent-text)}
+.hero-meta .lbl{color:var(--muted);font-size:var(--text-caption);display:block;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.15rem}
+
+/* ——— Skills chart ——— */
+.chart-wrap{
+  background:var(--card);border-radius:12px;box-shadow:var(--shadow);
+  padding:1.6rem;max-width:56rem;
+}
+.chart-container{position:relative;height:460px}
+@media (max-width:768px){.chart-container{height:430px}}
+
+/* ——— Timeline ——— */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
+.filter-btn{
+  font-family:var(--font-mono);font-size:var(--text-caption);font-weight:500;
+  letter-spacing:.06em;text-transform:uppercase;
+  background:transparent;color:var(--ink);
+  border:1px solid var(--hairline);border-radius:999px;
+  padding:.45rem 1rem;cursor:pointer;min-height:44px;
+  transition:all .2s;
+}
+.filter-btn:hover{border-color:var(--accent);color:var(--accent-text)}
+.filter-btn.active{background:var(--ink-strong);border-color:var(--ink-strong);color:var(--bg)}
+.filter-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.timeline{border-top:1px solid var(--hairline)}
+.entry{
+  display:grid;grid-template-columns:11rem 1fr;gap:1.5rem;
+  padding:1.8rem 0;border-bottom:1px solid var(--hairline);
+}
+.entry .when{
+  font-family:var(--font-mono);font-size:var(--text-caption);
+  color:var(--muted);letter-spacing:.02em;line-height:1.7;
+}
+.entry .when .pos{display:block;color:var(--accent-text);font-weight:600;margin-top:.35rem}
+.entry h3{
+  font-family:var(--font-display);font-weight:700;font-size:1.3rem;
+  line-height:1.25;letter-spacing:-.01em;color:var(--ink-strong);
+  margin:0 0 .15rem;text-wrap:balance;
+}
+.entry .company{
+  font-family:var(--font-mono);font-size:var(--text-caption);font-weight:500;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  margin:0 0 .7rem;
+}
+.entry .desc{margin:0 0 .9rem;max-width:68ch;text-wrap:pretty}
+.entry .details{
+  margin:0 0 .9rem;max-width:68ch;color:var(--muted);
+  background:var(--chip-bg);border-radius:8px;padding:.8rem 1rem;
+}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.tag{
+  font-family:var(--font-mono);font-size:var(--text-caption);font-weight:500;
+  background:var(--chip-bg);color:var(--ink);
+  padding:.18rem .6rem;border-radius:5px;letter-spacing:.02em;
+}
+.more-btn{
+  font-family:var(--font-mono);font-size:var(--text-caption);font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;
+  background:none;border:none;padding:.4rem 0;margin-bottom:.6rem;
+  color:var(--accent-text);cursor:pointer;min-height:44px;
+  display:inline-flex;align-items:center;gap:.35rem;
+  border-bottom:1px dashed var(--accent-text);
+  transition:color .2s;
+}
+.more-btn:hover,.code-link:hover{color:var(--accent)}
+.more-btn:focus-visible,.code-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.code-link{
+  font-family:var(--font-mono);font-size:var(--text-caption);font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;text-decoration:none;
+  padding:.4rem 0;margin:0 0 .6rem 1.2rem;color:var(--accent-text);min-height:44px;
+  display:inline-flex;align-items:center;gap:.35rem;
+  border-bottom:1px dashed var(--accent-text);transition:color .2s;
+}
+@media (max-width:700px){
+  .entry{grid-template-columns:1fr;gap:.5rem}
+}
+@media (max-width:600px){
+  #topbar-date,#topbar-loc{display:none}
+}
+
+/* ——— Homelab spec sheet ——— */
+.lab{
+  background:var(--card);border-radius:12px;box-shadow:var(--shadow);
+  padding:0;overflow:hidden;max-width:56rem;
+}
+.lab-row{
+  display:grid;grid-template-columns:10rem 1fr;gap:1rem;
+  padding:1rem 1.6rem;border-bottom:1px solid var(--hairline);
+  font-family:var(--font-mono);font-size:var(--text-ui);
+}
+.lab-row:last-child{border-bottom:none}
+.lab-row .k{color:var(--muted);font-size:var(--text-caption);letter-spacing:.08em;text-transform:uppercase;padding-top:.2rem}
+.lab-row .v{color:var(--ink-strong);font-weight:500}
+@media (max-width:560px){.lab-row{grid-template-columns:1fr;gap:.2rem}}
+
+/* ——— Education / contact cards ——— */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:56rem}
+@media (max-width:700px){.grid-2{grid-template-columns:1fr}}
+.panel{
+  background:var(--card);border-radius:12px;box-shadow:var(--shadow);
+  padding:1.6rem;
+}
+.panel h3{
+  font-family:var(--font-display);font-weight:700;font-size:1.2rem;
+  color:var(--ink-strong);margin:0 0 1rem;
+}
+.edu-item{margin-bottom:1.1rem}
+.edu-item:last-child{margin-bottom:0}
+.edu-item .d{font-weight:600;color:var(--ink-strong)}
+.edu-item .s{color:var(--muted);font-size:var(--text-ui)}
+.edu-item .p{font-family:var(--font-mono);font-size:var(--text-caption);color:var(--muted)}
+.courses{list-style:none;margin:0;padding:0}
+.courses li{
+  font-size:var(--text-ui);color:var(--ink);
+  padding:.45rem 0;border-bottom:1px solid var(--hairline);
+}
+.courses li:last-child{border-bottom:none}
+.courses li::before{content:"* ";color:var(--accent);font-family:var(--font-mono)}
+.contact-list{list-style:none;margin:0;padding:0}
+.contact-list li{padding:.55rem 0;border-bottom:1px solid var(--hairline);font-size:var(--text-ui)}
+.contact-list li:last-child{border-bottom:none}
+.contact-list .lbl{
+  font-family:var(--font-mono);font-size:var(--text-caption);
+  letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  display:block;
+}
+.contact-list a{color:var(--ink-strong)}
+
+/* ——— Footer ——— */
+footer{
+  margin-top:5rem;border-top:1px solid var(--hairline);
+  padding:2rem 1.5rem;text-align:center;
+  font-family:var(--font-mono);font-size:var(--text-caption);color:var(--muted);
+}
+
+/* ——— Print (PDF generation) ——— */
+@media print{
+  :root{--bg:#fff;--surface:#fff;--card:#fff;--ink:#3f3a31;--ink-strong:#2a251f;--muted:#5d5445;--hairline:#ddd;--accent-text:#b33000}
+  html[data-theme="dark"]{--bg:#fff;--surface:#fff;--card:#fff;--ink:#3f3a31;--ink-strong:#2a251f;--muted:#5d5445;--hairline:#ddd;--accent-text:#b33000}
+  body{background:#fff;font-size:10pt}
+  header,#mobile-menu,.filters,.more-btn,.code-link,.controls{display:none !important}
+  main{max-width:100%;padding:0}
+  section{padding:.8rem 0 .4rem}
+  .section-head{margin-bottom:1rem}
+  .section-head h2{font-size:16pt}
+  .hero{padding:.6rem 0;border-bottom:2px solid #2a251f}
+  .hero h1{font-size:22pt;margin:.1rem 0 .6rem}
+  .hero .lead{font-size:10.5pt;margin-bottom:.8rem}
+  .hero-meta{gap:.6rem 1.6rem;font-size:8.5pt}
+  .details{display:block !important;font-size:9pt;margin:.4rem 0 .4rem}
+  .entry{break-inside:avoid;padding:.55rem 0;grid-template-columns:8.5rem 1fr;gap:1rem}
+  .entry h3{font-size:12pt}
+  .entry .desc{font-size:9.5pt;margin-bottom:.4rem}
+  .tag{font-size:.62rem;padding:.1rem .4rem}
+  .kicker{margin-bottom:.4rem}
+  .chart-wrap,.lab,.panel{box-shadow:none;border:1px solid var(--hairline)}
+  .chart-container{height:320px}
+  .chart-wrap,.lab{max-width:100%}
+  .grid-2{max-width:100%;gap:1rem}
+  .lab-row{padding:.5rem 1rem;font-size:8.5pt}
+  .panel{padding:1rem}
+  .courses li{padding:.25rem 0;font-size:9pt}
+  footer{margin-top:1rem;padding:.8rem}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#top" id="skip-link">Saltar al contenido</a>
+
+<div class="topbar">
+  <span><b>CV</b> · <span id="edition-label"></span> <b>{{VERSION}}</b></span>
+  <span id="topbar-date"></span>
+  <span id="topbar-loc"></span>
+</div>
+
+<header>
+  <nav class="nav" aria-label="Principal">
+    <a class="brand" href="#top" id="brand"></a>
+    <div class="nav-links" id="nav-links"></div>
+    <div class="controls">
+      <button class="ctrl-btn" id="lang-btn" aria-label="Cambiar idioma / Switch language">ES <span style="opacity:.4">/</span> <span id="lang-other">EN</span></button>
+      <button class="ctrl-btn" id="theme-btn" aria-label="Cambiar tema / Toggle theme">
+        <svg id="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg id="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="ctrl-btn accent" id="pdf-btn" href="#" download>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+        <span id="pdf-label"></span>
+      </a>
+      <button class="ctrl-btn" id="menu-btn" aria-label="Menú" aria-expanded="false" aria-controls="mobile-menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div id="mobile-menu">
+    <div id="mobile-menu-links"></div>
+    <div class="mobile-controls">
+      <button class="ctrl-btn" id="lang-btn-m" aria-label="Cambiar idioma / Switch language">ES / EN</button>
+      <button class="ctrl-btn" id="theme-btn-m" aria-label="Cambiar tema / Toggle theme">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="ctrl-btn accent" id="pdf-btn-m" href="#" download>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+        <span class="pdf-label-m"></span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" id="sobre-mi">
+    <span class="kicker" id="hero-kicker"></span>
+    <h1 id="hero-title"></h1>
+    <p class="lead" id="hero-lead"></p>
+    <div class="hero-meta" id="hero-meta"></div>
+  </section>
+
+  <section id="habilidades">
+    <div class="section-head">
+      <h2 id="skills-title"></h2>
+      <p id="skills-intro"></p>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-container"><canvas id="skillsChart" role="img"></canvas></div>
+      <ul class="sr-only" id="skills-list"></ul>
+    </div>
+  </section>
+
+  <section id="experiencia">
+    <div class="section-head">
+      <h2 id="exp-title"></h2>
+      <p id="exp-intro"></p>
+    </div>
+    <div id="filters" class="filters" role="group"></div>
+    <div id="timeline" class="timeline"></div>
+  </section>
+
+  <section id="homelab">
+    <div class="section-head">
+      <h2 id="lab-title"></h2>
+      <p id="lab-intro"></p>
+    </div>
+    <div class="lab" id="lab-rows"></div>
+  </section>
+
+  <section id="educacion">
+    <div class="section-head">
+      <h2 id="edu-title"></h2>
+      <p id="edu-intro"></p>
+    </div>
+    <div class="grid-2">
+      <div class="panel">
+        <h3 id="edu-formal-title"></h3>
+        <div id="edu-list"></div>
+      </div>
+      <div class="panel">
+        <h3 id="edu-courses-title"></h3>
+        <ul class="courses" id="courses-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="section-head">
+      <h2 id="contact-title"></h2>
+      <p id="contact-intro"></p>
+    </div>
+    <div class="panel" style="max-width:56rem">
+      <ul class="contact-list" id="contact-list"></ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span id="footer-text"></span> · <span id="footer-version">v{{VERSION}}</span>
+</footer>
+
+<script>
+const CV = {{CV_JSON}};
+
+/* ——— State ——— */
+const params = new URLSearchParams(location.search);
+let lang = params.get('lang') || localStorage.getItem('cv-lang') || (navigator.language||'es').slice(0,2);
+if (!['es','en'].includes(lang)) lang = 'es';
+let theme = localStorage.getItem('cv-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+if (params.get('theme')) theme = params.get('theme');
+
+const $ = id => document.getElementById(id);
+const L = obj => (obj && typeof obj === 'object' && (obj.es || obj.en)) ? (obj[lang] || obj.es) : obj;
+const ui = () => CV.ui[lang];
+let chart = null;
+
+/* ——— Theme ——— */
+function applyTheme(){
+  document.documentElement.dataset.theme = theme;
+  $('icon-sun').style.display = theme === 'dark' ? 'none' : '';
+  $('icon-moon').style.display = theme === 'dark' ? '' : 'none';
+  localStorage.setItem('cv-theme', theme);
+  if (chart) buildChart();
+}
+$('theme-btn').addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; applyTheme(); });
+$('theme-btn-m').addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; applyTheme(); });
+
+/* ——— Language ——— */
+function applyLang(){
+  localStorage.setItem('cv-lang', lang);
+  document.documentElement.lang = lang;
+  render();
+}
+$('lang-btn').addEventListener('click', () => { lang = lang === 'es' ? 'en' : 'es'; applyLang(); });
+$('lang-btn-m').addEventListener('click', () => { lang = lang === 'es' ? 'en' : 'es'; applyLang(); });
+
+/* ——— Mobile menu ——— */
+$('menu-btn').addEventListener('click', () => {
+  const open = $('mobile-menu').classList.toggle('open');
+  $('menu-btn').setAttribute('aria-expanded', String(open));
+});
+
+/* ——— Render ——— */
+function render(){
+  const u = ui();
+  const p = CV.person;
+
+  document.title = `CV — ${p.name} · ${L(CV.role)}`;
+  $('brand').textContent = p.name;
+  $('edition-label').textContent = u.edition;
+  $('topbar-date').textContent = new Date('{{BUILD_DATE}}').toLocaleDateString(lang === 'es' ? 'es-MX' : 'en-US', {year:'numeric', month:'long', day:'numeric'});
+  $('topbar-loc').textContent = L(p.location);
+
+  // Nav
+  const navItems = [
+    ['#sobre-mi', u.navAbout], ['#habilidades', lang==='es'?'Habilidades':'Skills'],
+    ['#experiencia', u.navExperience], ['#homelab', u.navHomelab],
+    ['#educacion', u.navEducation], ['#contacto', u.navContact]
+  ];
+  $('nav-links').innerHTML = navItems.map(([h,t]) => `<a href="${h}">${t}</a>`).join('');
+  $('mobile-menu-links').innerHTML = navItems.map(([h,t]) => `<a href="${h}">${t}</a>`).join('');
+  $('mobile-menu-links').querySelectorAll('a').forEach(a => a.addEventListener('click', () => { $('mobile-menu').classList.remove('open'); $('menu-btn').setAttribute('aria-expanded','false'); }));
+
+  // Hero
+  $('hero-kicker').textContent = `${L(p.location)} — ${L(CV.role)}`;
+  const codeHtml = `<code>${CV.heroCode}</code>`;
+  $('hero-title').innerHTML = L(CV.role).replace(/full stack/i, codeHtml);
+  $('hero-lead').textContent = L(CV.summary);
+  $('hero-meta').innerHTML = `
+    <div><span class="lbl">${u.emailLabel}</span><a href="mailto:${p.email}">${p.email}</a></div>
+    <div><span class="lbl">GitHub</span><a href="${p.github}" target="_blank" rel="noopener">${p.github.replace('https://','')}</a></div>
+    <div><span class="lbl">LinkedIn</span><a href="${p.linkedin}" target="_blank" rel="noopener">${p.linkedin.replace('https://www.','')}</a></div>
+    <div><span class="lbl">${u.phoneLabel}</span><a href="tel:${p.phone.replace(/\s/g,'')}">${p.phone}</a></div>`;
+
+  // PDF button
+  $('pdf-label').textContent = u.downloadPdf;
+  $('pdf-btn').href = `cv-${lang}.pdf`;
+  $('pdf-btn-m').href = `cv-${lang}.pdf`;
+  document.querySelector('.pdf-label-m').textContent = u.downloadPdf;
+  $('lang-other').textContent = lang === 'es' ? 'EN' : 'ES';
+  $('lang-btn').firstChild.textContent = (lang === 'es' ? 'ES' : 'EN') + ' ';
+
+  // Skills
+  $('skills-title').textContent = u.skillsTitle;
+  $('skills-intro').textContent = u.skillsIntro;
+  $('skip-link').textContent = lang === 'es' ? 'Saltar al contenido' : 'Skip to content';
+  $('skillsChart').setAttribute('aria-label', `${u.skillsTitle}: ${u.yearsAxis}`);
+  $('skills-list').innerHTML = CV.skills.labels.map((l, i) => `<li>${L(l)}: ${CV.skills.years[i]} ${u.years}</li>`).join('');
+
+  // Experience
+  $('exp-title').textContent = u.expTitle;
+  $('exp-intro').textContent = u.expIntro;
+  renderFilters(u);
+  renderTimeline(currentFilter, u);
+
+  // Homelab
+  $('lab-title').textContent = L(CV.homelab.title);
+  $('lab-intro').textContent = L(CV.homelab.intro);
+  $('lab-rows').innerHTML = CV.homelab.specs.map(s =>
+    `<div class="lab-row"><span class="k">${s.key}</span><span class="v">${L(s.value)}</span></div>`
+  ).join('');
+
+  // Education
+  $('edu-title').textContent = u.eduTitle;
+  $('edu-intro').textContent = u.eduIntro;
+  $('edu-formal-title').textContent = u.eduFormal;
+  $('edu-courses-title').textContent = u.eduCourses;
+  $('edu-list').innerHTML = CV.education.map(e =>
+    `<div class="edu-item"><div class="d">${L(e.degree)}</div><div class="s">${e.school}</div><div class="p">${e.period}</div></div>`
+  ).join('');
+  $('courses-list').innerHTML = CV.courses.map(c => `<li>${L(c)}</li>`).join('');
+
+  // Contact
+  $('contact-title').textContent = u.contactTitle;
+  $('contact-intro').textContent = u.contactIntro;
+  $('contact-list').innerHTML = `
+    <li><span class="lbl">${u.emailLabel}</span><a href="mailto:${p.email}">${p.email}</a></li>
+    <li><span class="lbl">GitHub</span><a href="${p.github}" target="_blank" rel="noopener">${p.github.replace('https://','')}</a></li>
+    <li><span class="lbl">LinkedIn</span><a href="${p.linkedin}" target="_blank" rel="noopener">${p.linkedin.replace('https://www.','')}</a></li>
+    <li><span class="lbl">${u.phoneLabel}</span><a href="tel:${p.phone.replace(/\s/g,'')}">${p.phone}</a></li>
+    <li><span class="lbl">${u.locationLabel}</span>${L(p.location)}</li>`;
+
+  $('footer-text').textContent = `© ${new Date('{{BUILD_DATE}}').getFullYear()} ${p.name} — ${u.footer}`;
+  buildChart();
+}
+
+/* ——— Experience: filters + timeline ——— */
+let currentFilter = 'All';
+// company can be a plain string or an {es,en} object; the Spanish name is the stable filter key
+const companyKey = p => (p.company && typeof p.company === 'object') ? p.company.es : p.company;
+const companyLabel = key => {
+  const hit = CV.projects.find(p => companyKey(p) === key);
+  return hit ? L(hit.company) : key;
+};
+function renderFilters(u){
+  const companies = ['All', ...new Set(CV.projects.map(companyKey))];
+  $('filters').innerHTML = '';
+  companies.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'filter-btn' + (c === currentFilter ? ' active' : '');
+    b.setAttribute('aria-pressed', String(c === currentFilter));
+    b.textContent = c === 'All' ? u.filterAll : companyLabel(c);
+    b.addEventListener('click', () => {
+      currentFilter = c;
+      document.querySelectorAll('.filter-btn').forEach(x => { x.classList.remove('active'); x.setAttribute('aria-pressed','false'); });
+      b.classList.add('active');
+      b.setAttribute('aria-pressed','true');
+      renderTimeline(c, u);
+    });
+    $('filters').appendChild(b);
+  });
+}
+function renderTimeline(filter, u){
+  const list = filter === 'All' ? CV.projects : CV.projects.filter(p => companyKey(p) === filter);
+  $('timeline').innerHTML = list.map((pr, i) => `
+    <article class="entry">
+      <div class="when">${L(pr.period)}<span class="pos">${L(pr.position)}</span></div>
+      <div>
+        <h3>${L(pr.title)}</h3>
+        <p class="company">${L(pr.company)}</p>
+        <p class="desc">${L(pr.description)}</p>
+        <div class="tags">${pr.technologies.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+        <div style="margin-top:.7rem">
+          <button class="more-btn" data-i="${i}" aria-expanded="false" aria-controls="det-${i}">${u.more} ↓</button>
+          <p class="details" id="det-${i}" hidden>${L(pr.details)}</p>
+          ${pr.link ? `<a class="code-link" href="${pr.link}" target="_blank" rel="noopener">${u.code} ↗</a>` : ''}
+        </div>
+      </div>
+    </article>`).join('');
+  $('timeline').querySelectorAll('.more-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const d = btn.nextElementSibling;
+      const show = d.hidden;
+      d.hidden = !show;
+      btn.setAttribute('aria-expanded', String(show));
+      btn.textContent = show ? `${u.less} ↑` : `${u.more} ↓`;
+    });
+  });
+}
+
+/* ——— Skills chart ——— */
+function buildChart(){
+  const css = getComputedStyle(document.documentElement);
+  const ink = css.getPropertyValue('--ink').trim();
+  const hairline = css.getPropertyValue('--hairline').trim();
+  const accent = css.getPropertyValue('--accent').trim();
+  const u = ui();
+  if (chart) chart.destroy();
+  Chart.defaults.font.family = "'JetBrains Mono', monospace";
+  Chart.defaults.font.size = 12;
+  Chart.defaults.color = ink;
+  chart = new Chart($('skillsChart'), {
+    type: 'bar',
+    data: {
+      labels: CV.skills.labels.map(l => L(l)),
+      datasets: [{
+        label: u.yearsAxis,
+        data: CV.skills.years,
+        backgroundColor: accent + 'b3',
+        borderColor: accent,
+        borderWidth: 1,
+        borderRadius: 4,
+        barPercentage: .72
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: c => ` ${c.parsed.x} ${u.years}` } }
+      },
+      scales: {
+        x: { beginAtZero: true, grid: { color: hairline }, ticks: { callback: v => v === 1 ? (lang==='es' ? '1 año' : '1 year') : `${v} ${u.years}` } },
+        y: { grid: { display: false }, ticks: { font: { size: 13, weight: 500 } } }
+      }
+    }
+  });
+}
+
+/* ——— Active nav on scroll ——— */
+window.addEventListener('scroll', () => {
+  let current = '';
+  document.querySelectorAll('main section[id]').forEach(s => {
+    if (scrollY >= s.offsetTop - 140) current = s.id;
+  });
+  document.querySelectorAll('#nav-links a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}, { passive: true });
+
+/* ——— Boot ——— */
+applyTheme();
+applyLang();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (chart) chart.update(); });
+</script>
+</body>
+</html>
