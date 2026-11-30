@@ -251,6 +251,8 @@ section{padding:4.5rem 0 2.5rem;scroll-margin-top:5rem}
   background:var(--chip-bg);border-radius:8px;padding:.8rem 1rem;
 }
 .tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.shot{margin:0 0 .9rem;max-width:44rem}
+.shot img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--hairline)}
 .tag{
   font-family:var(--font-mono);font-size:var(--text-caption);font-weight:500;
   background:var(--chip-bg);color:var(--ink);
@@ -341,7 +343,7 @@ footer{
   :root{--bg:#fff;--surface:#fff;--card:#fff;--ink:#3f3a31;--ink-strong:#2a251f;--muted:#5d5445;--hairline:#ddd;--accent-text:#b33000}
   html[data-theme="dark"]{--bg:#fff;--surface:#fff;--card:#fff;--ink:#3f3a31;--ink-strong:#2a251f;--muted:#5d5445;--hairline:#ddd;--accent-text:#b33000}
   body{background:#fff;font-size:10pt}
-  header,#mobile-menu,.filters,.more-btn,.code-link,.controls{display:none !important}
+  header,#mobile-menu,.filters,.more-btn,.code-link,.controls,.shot{display:none !important}
   main{max-width:100%;padding:0}
   section{padding:.8rem 0 .4rem}
   .section-head{margin-bottom:1rem}
@@ -550,7 +552,7 @@ function render(){
     <div><span class="lbl">${u.emailLabel}</span><a href="mailto:${p.email}">${p.email}</a></div>
     <div><span class="lbl">GitHub</span><a href="${p.github}" target="_blank" rel="noopener">${p.github.replace('https://','')}</a></div>
     <div><span class="lbl">LinkedIn</span><a href="${p.linkedin}" target="_blank" rel="noopener">${p.linkedin.replace('https://www.','')}</a></div>
-    <div><span class="lbl">${u.phoneLabel}</span><a href="tel:${p.phone.replace(/\s/g,'')}">${p.phone}</a></div>`;
+    <div><span class="lbl">${u.phoneLabel}</span><a href="tel:${p.phone.replace(/\s/g,'')}">${p.phone}</a> <span aria-hidden="true">·</span> <a href="https://wa.me/${p.phone.replace(/\D/g,'')}" target="_blank" rel="noopener" aria-label="${u.whatsappLabel}">WhatsApp</a></div>`;
 
   // PDF button
   $('pdf-label').textContent = u.downloadPdf;
@@ -597,7 +599,7 @@ function render(){
     <li><span class="lbl">${u.emailLabel}</span><a href="mailto:${p.email}">${p.email}</a></li>
     <li><span class="lbl">GitHub</span><a href="${p.github}" target="_blank" rel="noopener">${p.github.replace('https://','')}</a></li>
     <li><span class="lbl">LinkedIn</span><a href="${p.linkedin}" target="_blank" rel="noopener">${p.linkedin.replace('https://www.','')}</a></li>
-    <li><span class="lbl">${u.phoneLabel}</span><a href="tel:${p.phone.replace(/\s/g,'')}">${p.phone}</a></li>
+    <li><span class="lbl">${u.phoneLabel}</span><a href="tel:${p.phone.replace(/\s/g,'')}">${p.phone}</a> <span aria-hidden="true">·</span> <a href="https://wa.me/${p.phone.replace(/\D/g,'')}" target="_blank" rel="noopener" aria-label="${u.whatsappLabel}">WhatsApp</a></li>
     <li><span class="lbl">${u.locationLabel}</span>${L(p.location)}</li>`;
 
   $('footer-text').textContent = `© ${new Date('{{BUILD_DATE}}').getFullYear()} ${p.name} — ${u.footer}`;
@@ -643,6 +645,7 @@ function renderTimeline(filter, u){
         <div style="margin-top:.7rem">
           <button class="more-btn" data-i="${i}" aria-expanded="false" aria-controls="det-${i}">${u.more} ↓</button>
           <p class="details" id="det-${i}" hidden>${L(pr.details)}</p>
+          ${(pr.images || (pr.image ? [pr.image] : [])).map(m => `<figure class="shot" hidden><img src="${m.src}" width="${m.width}" height="${m.height}" alt="${L(m.alt)}" loading="lazy" decoding="async"></figure>`).join('')}
           ${pr.link ? `<a class="code-link" href="${pr.link}" target="_blank" rel="noopener">${u.code} ↗</a>` : ''}
         </div>
       </div>
@@ -652,6 +655,7 @@ function renderTimeline(filter, u){
       const d = btn.nextElementSibling;
       const show = d.hidden;
       d.hidden = !show;
+      btn.parentElement.querySelectorAll('.shot').forEach(f => { f.hidden = !show; });
       btn.setAttribute('aria-expanded', String(show));
       btn.textContent = show ? `${u.less} ↑` : `${u.more} ↓`;
     });

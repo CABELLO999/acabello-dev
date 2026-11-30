@@ -24,9 +24,9 @@
     "labels": [
       "MySQL", "Java", "JavaScript", "PHP", "Spring Boot",
       "PostgreSQL", {"es": "Microservicios", "en": "Microservices"}, "Flutter", "Angular", "Kotlin",
-      "Docker", "React", "TypeScript", "Python", "Kubernetes"
+      "Docker", "React", "TypeScript", "Python", "Kubernetes", {"es": "IA generativa (RAG)", "en": "Generative AI (RAG)"}
     ],
-    "years": [10, 8, 7, 7, 7, 5, 5, 4, 3, 2, 2, 1, 1, 1, 1]
+    "years": [10, 8, 7, 7, 7, 5, 5, 4, 3, 2, 2, 1, 1, 1, 1, 1]
   },
   "projects": [
     {
@@ -48,12 +48,14 @@
         "en": "Design and development of internal applications using Java, Python, React and Flutter."
       },
       "details": {
-        "es": "Incluye la plataforma de compras internas, una app de catálogos web en Flutter y una plantilla de servicio backend con prácticas DevSecOps. Los detalles de cada proyecto están en las entradas siguientes.",
-        "en": "Includes the internal procurement platform, a Flutter web catalog app and a backend service template with DevSecOps practices. Details for each project are in the entries below."
+        "es": "Incluye un agente de propuestas comerciales con IA (LangChain4j y Gemini), la plataforma de compras internas, una app de catálogos web en Flutter y una plantilla de servicio backend con prácticas DevSecOps. Los detalles de cada proyecto están en las entradas siguientes.",
+        "en": "Includes an AI commercial proposal agent (LangChain4j and Gemini), the internal procurement platform, a Flutter web catalog app and a backend service template with DevSecOps practices. Details for each project are in the entries below."
       },
       "technologies": [
         "Java 21",
         "Spring Boot 3",
+        "LangChain4j",
+        "Gemini",
         "FastAPI",
         "React 19",
         "TypeScript",
@@ -61,6 +63,38 @@
         "PostgreSQL",
         "Docker",
         "Kubernetes"
+      ]
+    },
+    {
+      "company": "For Promotional, S.A. de C.V.",
+      "title": {
+        "es": "Agente de propuestas comerciales con IA (LangChain4j y Gemini)",
+        "en": "AI commercial proposal agent (LangChain4j and Gemini)"
+      },
+      "period": {
+        "es": "octubre 2026 - actual",
+        "en": "Oct 2026 - present"
+      },
+      "position": {
+        "es": "Desarrollador Full Stack Senior",
+        "en": "Senior Full Stack Developer"
+      },
+      "description": {
+        "es": "Agente multimodal que recibe el logo de un cliente y su solicitud, y genera una propuesta comercial en PDF con productos, precios, existencias y mockups, usando solo información real del catálogo.",
+        "en": "Multimodal agent that takes a customer's logo and request and generates a PDF commercial proposal with products, prices, stock and mockups, using only real catalog data."
+      },
+      "details": {
+        "es": "Modelado con LangChain4j y Gemini sobre Spring Boot 3.5 y Java 17. Los artículos, materiales y técnicas de impresión del catálogo se convierten en embeddings (gemini-embedding-001, 768 dimensiones) en PostgreSQL con pgvector e índice HNSW, para buscar por significado. El agente usa visión para analizar el logo y function calling (@Tool) para consultar reglas de impresión, precio y existencia en vivo, y temporadas del catálogo. Los precios, descuentos, IVA y totales se calculan en código, no en el modelo, y un renderizador en Java dibuja el mockup del logo sobre el producto. Una entrada estructurada baja la respuesta de unos 110 segundos a unos 17 con una sola llamada al modelo.",
+        "en": "Modeled with LangChain4j and Gemini on Spring Boot 3.5 and Java 17. Catalog articles, materials and print techniques are turned into embeddings (gemini-embedding-001, 768 dimensions) in PostgreSQL with pgvector and an HNSW index, so they can be searched by meaning. The agent uses vision to analyze the logo and function calling (@Tool) to query print rules, live price and stock, and catalog seasons. Prices, discounts, VAT and totals are computed in code, not by the model, and a Java renderer draws the logo mockup on the product. A structured input cuts the response from about 110 seconds to about 17 with a single model call."
+      },
+      "technologies": [
+        "LangChain4j",
+        "Gemini",
+        "RAG",
+        "pgvector",
+        "Spring Boot 3.5",
+        "Java 17",
+        "PostgreSQL"
       ]
     },
     {
@@ -85,6 +119,11 @@
         "es": "API en Java 21 y Spring Boot 3, con una versión paralela en Python (FastAPI) que se mantiene sincronizada mediante un plan de migración por fases, y un frontend en React 19 con TypeScript. Incluye una integración que descarga y guarda dispositivos de medición de gas y sus lecturas de consumo desde un proveedor externo.",
         "en": "API in Java 21 and Spring Boot 3, with a parallel Python (FastAPI) version kept in sync through a phased migration plan, and a React 19 + TypeScript front end. Includes an integration that downloads and stores gas metering devices and their consumption readings from an external provider."
       },
+      "images": [
+        {"src": "img/compras-solicitudes.webp", "width": 1600, "height": 601, "alt": {"es": "Lista de solicitudes de compra con folio, necesidad, responsable, fecha requerida y estatus, con datos de demostración", "en": "Purchase request list with folio, need, owner, required date and status, using demo data"}},
+        {"src": "img/compras-proceso.webp", "width": 1600, "height": 763, "alt": {"es": "Ventana de seguimiento de una orden de compra con las etapas de definición, formalización, cumplimiento y finanzas, y los pasos disponibles", "en": "Purchase order tracking dialog with the definition, formalization, fulfillment and finance stages and the available steps"}},
+        {"src": "img/compras-login.webp", "width": 900, "height": 732, "alt": {"es": "Pantalla de acceso del Sistema de Compras con inicio de sesión corporativo", "en": "Procurement System sign-in screen with corporate single sign-on"}}
+      ],
       "technologies": [
         "Java 21",
         "Spring Boot 3",
@@ -174,6 +213,11 @@
         "es": "SPA en React 19 con TypeScript en modo estricto, Vite 7 y React Router 7. Se integra con servicios externos de medición, y la separación de la información por gasera se está construyendo por etapas.",
         "en": "SPA in React 19 with strict TypeScript, Vite 7 and React Router 7. It integrates with external metering services, and per-distributor data separation is being built in stages."
       },
+      "images": [
+        {"src": "img/linkgas-dashboard.webp", "width": 1600, "height": 685, "alt": {"es": "Panel de inicio de LinkGas con consumo total, proyectos activos, medidores con lectura y gráfica de consumo del periodo", "en": "LinkGas home dashboard with total consumption, active projects, meters with readings and a consumption chart for the period"}},
+        {"src": "img/linkgas-torres.webp", "width": 1600, "height": 769, "alt": {"es": "Gestión de torres y medidores de LinkGas junto al dashboard de consumo con gráfica diaria y acumulada", "en": "LinkGas tower and meter management next to the consumption dashboard with a daily and cumulative chart"}},
+        {"src": "img/linkgas-login.webp", "width": 1000, "height": 662, "alt": {"es": "Pantalla de acceso a LinkGas", "en": "LinkGas sign-in screen"}}
+      ],
       "technologies": [
         "React 19",
         "TypeScript",
@@ -233,6 +277,7 @@
         "es": "Sitio web desarrollado con TypeScript y Vite.",
         "en": "Website built with TypeScript and Vite."
       },
+      "image": {"src": "img/maquinauno.webp", "width": 1200, "height": 750, "alt": {"es": "Página de inicio de maquinauno.com.mx: 'Software a medida' con una terminal que muestra un despliegue", "en": "maquinauno.com.mx home page: 'Software a medida' with a terminal showing a deployment"}},
       "technologies": [
         "TypeScript",
         "Vite"
@@ -263,6 +308,7 @@
         "es": "El agente de escritorio (C#) y la app (Kotlin con WebView y widgets en JavaScript) se comunican por USB o por Wi-Fi/Tailscale con HTTPS y certificado fijado. Incluye un editor visual de páginas sobre una cuadrícula de 12 × 6, un catálogo de más de cien widgets, plantillas, reglas y webhooks, e interfaz en varios idiomas.",
         "en": "The desktop agent (C#) and the app (Kotlin with a WebView and JavaScript widgets) talk over USB or Wi-Fi/Tailscale with HTTPS and a pinned certificate. It includes a visual page editor on a 12 × 6 grid, a catalog of over a hundred widgets, templates, rules and webhooks, and a multilingual interface."
       },
+      "image": {"src": "img/phonebox.webp", "width": 1200, "height": 750, "alt": {"es": "Editor de páginas de PhoneBox con la lista de páginas, el lienzo de widgets de 12 × 6 y el catálogo de widgets", "en": "PhoneBox page editor with the page list, the 12 × 6 widget canvas and the widget catalog"}},
       "technologies": [
         "C#",
         "Kotlin",
@@ -750,7 +796,7 @@
       "eduFormal": "Formación Académica", "eduCourses": "Certificaciones y Cursos",
       "contactTitle": "Contacto",
       "contactIntro": "¿Te gustaría conectar o tienes alguna pregunta? Puedes contactarme a través de los siguientes medios:",
-      "emailLabel": "Correo", "phoneLabel": "Teléfono", "locationLabel": "Ubicación",
+      "emailLabel": "Correo", "phoneLabel": "Teléfono", "whatsappLabel": "Enviar mensaje por WhatsApp", "locationLabel": "Ubicación",
       "downloadPdf": "Descargar PDF",
       "footer": "CV · experiencia profesional",
       "edition": "Edición"
@@ -769,7 +815,7 @@
       "eduFormal": "Formal Education", "eduCourses": "Certifications & Courses",
       "contactTitle": "Contact",
       "contactIntro": "Would you like to connect or have a question? You can reach me through:",
-      "emailLabel": "Email", "phoneLabel": "Phone", "locationLabel": "Location",
+      "emailLabel": "Email", "phoneLabel": "Phone", "whatsappLabel": "Send a message on WhatsApp", "locationLabel": "Location",
       "downloadPdf": "Download PDF",
       "footer": "Resume · professional experience",
       "edition": "Issue"
