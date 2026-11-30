@@ -723,12 +723,12 @@
         "en": "Sr. Developer"
       },
       "description": {
-        "es": "Seguimiento, planeación y registro de transporte de carga de gas L.P. tanto en embarques nacionales (PEMEX) e internacionales (MovEnergy), con el uso del posicionamiento GPS tanto de dispositivos físicos en los tractocamiones como en dispositivos móviles de operadores.",
-        "en": "Tracking, planning and logging of L.P. gas freight transport for national shipments (PEMEX) and international ones (MovEnergy), using GPS positioning from both physical devices on tractor-trailers and operators' mobile devices."
+        "es": "Seguimiento, planeación y registro de transporte de carga de gas L.P. en embarques nacionales (PEMEX) e internacionales (MovEnergy), con GPS en tractocamiones y en móviles de operadores.",
+        "en": "Tracking, planning and logging of L.P. gas freight for national (PEMEX) and international (MovEnergy) shipments, using GPS on tractor-trailers and on operators' phones."
       },
       "details": {
-        "es": "Se implementó una solución móvil para realizar el monitoreo así como el registro de los tiempos en los que se realiza la descarga y carga del combustible. Para complementar la aplicación se desarrolló una interfaz web para realizar el seguimiento de los embarques y la planeación mensual de la recolección y entrega.",
-        "en": "A mobile solution was implemented for monitoring and logging fuel loading and unloading times. Complementing the app, a web interface was developed for shipment tracking and monthly pickup/delivery planning."
+        "es": "App móvil para monitorear y registrar los tiempos de carga y descarga de combustible, y una interfaz web para dar seguimiento a los embarques y planear cada mes la recolección y la entrega.",
+        "en": "Mobile app to monitor and log fuel loading and unloading times, plus a web interface to track shipments and plan pickups and deliveries each month."
       },
       "technologies": [
         "Flutter",
@@ -759,8 +759,8 @@
         "en": "Central system for L.P. gas settlements from tanker sales across the group's 23 gas stations. The module had to be fully microservices-oriented due to high user demand and the volume of data processed per operation."
       },
       "details": {
-        "es": "Solución a los requerimientos presentados, así como la documentación de los cambios realizados. Módulo diseñado desde 0, con base al funcionamiento operativo que se tenía con un sistema legacy.",
-        "en": "Delivered against the stated requirements, including documentation of all changes. Module designed from scratch, based on the operational behavior of the legacy system."
+        "es": "Módulo diseñado desde cero a partir de la operación del sistema legacy, con documentación de cada cambio realizado.",
+        "en": "Module designed from scratch from the operation of the legacy system, with documentation of every change made."
       },
       "technologies": [
         "Sencha ExtJS 6",
@@ -785,12 +785,12 @@
         "en": "Sr. Developer"
       },
       "description": {
-        "es": "Creación y mantenimiento de un Data Warehouse para la integración de datos de las diferentes aplicaciones del grupo Uribe, permitiendo la generación de reportes y análisis de datos.",
-        "en": "Creation and maintenance of a Data Warehouse integrating data from the group's different applications, enabling reporting and data analysis."
+        "es": "Creación y mantenimiento de un Data Warehouse que integra los datos de las distintas aplicaciones del grupo Uribe.",
+        "en": "Creation and maintenance of a Data Warehouse that integrates data from the group's different applications."
       },
       "details": {
-        "es": "Se implementó un sistema de integración de datos que permite la consolidación de información de diferentes fuentes, facilitando la generación de reportes y análisis de datos. El sistema incluye funcionalidades para la extracción, transformación y carga (ETL) de datos, así como la generación de reportes personalizados.",
-        "en": "Implemented a data integration system consolidating information from multiple sources, easing reporting and analysis. The system includes ETL (extraction, transformation, loading) capabilities and custom report generation."
+        "es": "Proceso ETL (extracción, transformación y carga) que consolida información de diferentes fuentes y genera reportes personalizados.",
+        "en": "ETL process (extraction, transformation and loading) that consolidates information from different sources and produces custom reports."
       },
       "technologies": [
         "Java 11",
@@ -815,12 +815,12 @@
         "en": "Sr. Developer"
       },
       "description": {
-        "es": "Sistema web/móvil para el control de inventarios de las gaseras del grupo Uribe, permitiendo la gestión eficiente de los recursos y la generación de reportes.",
-        "en": "Web/mobile system for inventory control across the group's gas stations, enabling efficient resource management and reporting."
+        "es": "Sistema web y móvil para el control de inventarios de las gaseras del grupo Uribe.",
+        "en": "Web and mobile system for inventory control across the group's gas stations."
       },
       "details": {
-        "es": "Sistema web y móvil con gestión de inventarios, seguimiento de ventas y generación de reportes.",
-        "en": "Web and mobile system with inventory management, sales tracking and report generation."
+        "es": "Incluye seguimiento de ventas y generación de reportes.",
+        "en": "Includes sales tracking and report generation."
       },
       "technologies": [
         "PHP",
@@ -847,12 +847,12 @@
         "en": "Analyst / Programmer (Freelance)"
       },
       "description": {
-        "es": "Sistema web/móvil enfocado en el control operativo, para la venta y llenado de cilindros de gas LP.",
-        "en": "Web/mobile system focused on operational control for L.P. gas cylinder sales and refilling."
+        "es": "Sistema web y móvil para el control operativo de la venta y el llenado de cilindros de gas LP.",
+        "en": "Web and mobile system for operational control of L.P. gas cylinder sales and refilling."
       },
       "details": {
-        "es": "Sistema web y móvil para controlar la venta y el llenado de cilindros, con gestión de inventarios, seguimiento de ventas, reportes, administración de usuarios y de procesos.",
-        "en": "Web and mobile system to control cylinder sales and refilling, with inventory management, sales tracking, reporting, user administration and process management."
+        "es": "Incluye gestión de inventarios, seguimiento de ventas, reportes, administración de usuarios y de procesos.",
+        "en": "Includes inventory management, sales tracking, reporting, user administration and process management."
       },
       "technologies": [
         "PHP",
@@ -914,8 +914,8 @@
         "en": "Mobile app for route assignment to deliver products to distribution centers (CEDIS). The app assigns route, vehicle and crew."
       },
       "details": {
-        "es": "Solución a los módulos de carga de catálogos. Módulo de reporte de incidencias. Módulo de registro de descarga con QR.",
-        "en": "Built the catalog loading modules, incident reporting module, and QR-based unloading registration module."
+        "es": "Módulos de carga de catálogos, reporte de incidencias y registro de descarga con QR.",
+        "en": "Modules for catalog loading, incident reporting and QR-based unloading registration."
       },
       "technologies": [
         "Kotlin",
@@ -944,8 +944,8 @@
         "en": "Digitized the 96 public services the state public registry provides to citizens, such as lien certificates and purchase/sale certificates."
       },
       "details": {
-        "es": "Solución a los requerimientos presentados, así como la documentación de los cambios realizados. Despliegue de la aplicación en el servidor correspondiente.",
-        "en": "Delivered against the stated requirements, including change documentation. Deployed the application to the corresponding server."
+        "es": "Desarrollo según los requerimientos presentados, con documentación de los cambios y despliegue de la aplicación en el servidor correspondiente.",
+        "en": "Built to the stated requirements, with change documentation and deployment of the application to the corresponding server."
       },
       "technologies": [
         "Angular 2",
@@ -970,12 +970,12 @@
         "en": "Full Stack Developer"
       },
       "description": {
-        "es": "Sistema para la gestión de proyectos, con el fin de llevar un control de los proyectos que se tienen en la empresa.",
-        "en": "Project management system to keep track of the company's projects."
+        "es": "Sistema web para llevar el control de los proyectos de la empresa.",
+        "en": "Web system to keep track of the company's projects."
       },
       "details": {
-        "es": "Sistema web con gestión de proyectos, seguimiento de tareas y generación de reportes.",
-        "en": "Web system with project management, task tracking and reporting."
+        "es": "Incluye seguimiento de tareas y generación de reportes.",
+        "en": "Includes task tracking and report generation."
       },
       "technologies": [
         "Angular",
@@ -1034,8 +1034,8 @@
         "en": "Adaptation and customization of an open-source ERP/CRM (Dolibarr) to the company's needs."
       },
       "details": {
-        "es": "Se implementaron nuevos módulos al sistema y la adaptación de funcionalidades existentes. Principalmente módulos para facturación y gestión de clientes.",
-        "en": "Implemented new system modules and adapted existing functionality. Mainly invoicing and customer management modules."
+        "es": "Nuevos módulos y adaptación de funcionalidades existentes, principalmente de facturación y gestión de clientes.",
+        "en": "New modules and adaptation of existing functionality, mainly for invoicing and customer management."
       },
       "technologies": [
         "PHP",
