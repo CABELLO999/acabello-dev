@@ -122,6 +122,7 @@
       "images": [
         {"src": "img/compras-solicitudes.webp", "width": 1600, "height": 601, "alt": {"es": "Lista de solicitudes de compra con folio, necesidad, responsable, fecha requerida y estatus, con datos de demostración", "en": "Purchase request list with folio, need, owner, required date and status, using demo data"}},
         {"src": "img/compras-proceso.webp", "width": 1600, "height": 763, "alt": {"es": "Ventana de seguimiento de una orden de compra con las etapas de definición, formalización, cumplimiento y finanzas, y los pasos disponibles", "en": "Purchase order tracking dialog with the definition, formalization, fulfillment and finance stages and the available steps"}},
+        {"src": "img/compras-almacen.webp", "width": 1600, "height": 763, "alt": {"es": "Mapa de ubicaciones de almacén con existencias por casilla y colores de nivel de stock, con datos de demostración", "en": "Warehouse location map with stock per cell and stock level colors, using demo data"}},
         {"src": "img/compras-login.webp", "width": 900, "height": 732, "alt": {"es": "Pantalla de acceso del Sistema de Compras con inicio de sesión corporativo", "en": "Procurement System sign-in screen with corporate single sign-on"}}
       ],
       "technologies": [
