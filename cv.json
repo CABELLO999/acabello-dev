@@ -48,8 +48,8 @@
         "en": "Design and development of internal applications using Java, Python, React and Flutter."
       },
       "details": {
-        "es": "Incluye un agente de propuestas comerciales con IA (LangChain4j y Gemini), la plataforma de compras internas, una app de catálogos web en Flutter y una plantilla de servicio backend con prácticas DevSecOps. Los detalles de cada proyecto están en las entradas siguientes.",
-        "en": "Includes an AI commercial proposal agent (LangChain4j and Gemini), the internal procurement platform, a Flutter web catalog app and a backend service template with DevSecOps practices. Details for each project are in the entries below."
+        "es": "Incluye un agente de propuestas comerciales con IA (LangChain4j y Gemini), la plataforma de compras internas y una app móvil para el equipo comercial en Flutter. Los detalles de cada proyecto están en las entradas siguientes.",
+        "en": "Includes an AI commercial proposal agent (LangChain4j and Gemini), the internal procurement platform and a Flutter mobile app for the sales team. Details for each project are in the entries below."
       },
       "technologies": [
         "Java 21",
@@ -60,9 +60,7 @@
         "React 19",
         "TypeScript",
         "Flutter",
-        "PostgreSQL",
-        "Docker",
-        "Kubernetes"
+        "PostgreSQL"
       ]
     },
     {
@@ -141,8 +139,8 @@
     {
       "company": "For Promotional, S.A. de C.V.",
       "title": {
-        "es": "App de catálogos web (Flutter)",
-        "en": "Web catalog app (Flutter)"
+        "es": "App móvil para el equipo comercial (Flutter)",
+        "en": "Mobile app for the sales team (Flutter)"
       },
       "period": {
         "es": "agosto 2026",
@@ -153,48 +151,55 @@
         "en": "Senior Full Stack Developer"
       },
       "description": {
-        "es": "Aplicación para mostrar catálogos web de productos en dispositivos móviles.",
-        "en": "App that shows web product catalogs on mobile devices."
+        "es": "App para cotizar, personalizar y proponer en minutos: del catálogo a una propuesta en PDF, desde el teléfono.",
+        "en": "App to quote, customize and propose in minutes: from the catalog to a PDF proposal, from a phone."
       },
       "details": {
-        "es": "Desarrollada con Flutter.",
-        "en": "Built with Flutter."
+        "es": "Catálogo con búsqueda y filtros por técnica de impresión, color y precio; detalle de producto con inventario por color; prueba de logo sobre el producto; propuesta en PDF con precios e IVA; favoritos, banco de imágenes, vista 360°, pedidos y facturas con PDF y XML. Las acciones del carrito se guardan sin conexión y se sincronizan al volver la red, con modo claro u oscuro y desbloqueo biométrico.",
+        "en": "Catalog with search and filters by print technique, color and price; product detail with stock per color; logo try-on on the product; PDF proposal with prices and VAT; favorites, image bank, 360° view, orders and invoices with PDF and XML. Cart actions are saved offline and synced when the network returns, with light or dark mode and biometric unlock."
       },
       "technologies": [
         "Flutter",
         "Dart"
-      ]
-    },
-    {
-      "company": "For Promotional, S.A. de C.V.",
-      "title": {
-        "es": "Plantilla de servicio backend con DevSecOps",
-        "en": "Backend service template with DevSecOps"
-      },
-      "period": {
-        "es": "septiembre 2025",
-        "en": "Sep 2025"
-      },
-      "position": {
-        "es": "Desarrollador Full Stack Senior",
-        "en": "Senior Full Stack Developer"
-      },
-      "description": {
-        "es": "Servicio backend resiliente y seguro que gestiona una entidad de empleados, como base para nuevos microservicios.",
-        "en": "Resilient, secure backend service managing an employee entity, as a foundation for new microservices."
-      },
-      "details": {
-        "es": "Aplica integración continua, pruebas unitarias y de integración, contenedores con Docker y manifiestos de Kubernetes, seguridad con Spring Security y observabilidad con Actuator.",
-        "en": "Applies continuous integration, unit and integration tests, Docker containers and Kubernetes manifests, Spring Security, and Actuator observability."
-      },
-      "technologies": [
-        "Java",
-        "Spring Boot",
-        "Docker",
-        "Kubernetes",
-        "Spring Security"
       ],
-      "link": "https://github.com/CABELLO999/test"
+      "images": [
+        {
+          "src": "img/app-inicio.webp",
+          "width": 1600,
+          "height": 900,
+          "alt": {
+            "es": "Pantalla de inicio de la app con la cotización en curso, accesos rápidos y banners de campañas",
+            "en": "Home screen of the app with the current quote, quick access shortcuts and campaign banners"
+          }
+        },
+        {
+          "src": "img/app-catalogo.webp",
+          "width": 1600,
+          "height": 900,
+          "alt": {
+            "es": "Catálogo de la app con categorías visuales, búsqueda y filtros por técnica de impresión, color y precio",
+            "en": "App catalog with visual categories, search and filters by print technique, color and price"
+          }
+        },
+        {
+          "src": "img/app-prueba-logo.webp",
+          "width": 1600,
+          "height": 900,
+          "alt": {
+            "es": "Prueba de logo sobre un producto, con ajuste de tamaño, posición y color, y resultado para compartir",
+            "en": "Logo try-on on a product, with size, position and color adjustments and a shareable result"
+          }
+        },
+        {
+          "src": "img/app-propuesta-pdf.webp",
+          "width": 1600,
+          "height": 900,
+          "alt": {
+            "es": "Generación de la propuesta en PDF con título, cliente, logo, precios e inventario, y su vista previa",
+            "en": "PDF proposal generation with title, client, logo, prices and inventory, and its preview"
+          }
+        }
+      ]
     },
     {
       "company": "Maquinauno",
